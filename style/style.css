@@ -8,16 +8,12 @@
 
 /* Reset di base */
 * {
-    margin: 0vh 0vw;
-    padding: 0vh 0vw;
     box-sizing: border-box;
 }
 
 /* Sfondo della pagina (centratura della bandiera nel viewport) */
 body {
     position: absolute;
-    top: 0vh;
-    left: 0vw;
     width: 100vw;
     height: 100vh;
     background-color: #1e1e24; /* Sfondo scuro per far risaltare il bianco della bandiera */
@@ -30,8 +26,6 @@ body {
     left: 20vw;
     width: 60vw;
     height: 50vh;
-    box-shadow: 0vw 1vh 3vh rgba(0, 0, 0, 0.5);
-    overflow: hidden;
 }
 
 /* Strisce orizzontali (5 strisce di altezza 10vh ciascuna) */
@@ -42,34 +36,46 @@ body {
     height: 10vh;
 }
 
-/* 3 strisce blu ufficiali Pantone 280 C (#002590) */
-.striscia-1 {
+.blu{
+    background-color: #002590;
+}
+
+.bianca{
+    background-color: #ffffff;
+}
+
+
+#striscia-1 {
     top: 0vh;
-    background-color: #002590;
 }
 
-.striscia-3 {
-    top: 20vh;
-    background-color: #002590;
-}
-
-.striscia-5 {
-    top: 40vh;
-    background-color: #002590;
-}
-
-/* 2 strisce bianche (#ffffff) */
-.striscia-2 {
+#striscia-2 {
     top: 10vh;
-    background-color: #ffffff;
 }
 
-.striscia-4 {
+#striscia-3 {
+    top: 20vh;
+}
+
+#striscia-4 {
     top: 30vh;
-    background-color: #ffffff;
 }
 
-/* Triangolo rosso equilatero Pantone 186 C (#cb1515) sul lato dell'asta */
+#striscia-5 {
+    top: 40vh;
+}
+
+
+/* ==========================================================================
+   TRIANGOLO ROSSO EQUILATERO
+   - Base = tutta l'altezza della bandiera (50vh, da top: 0vh a top: 50vh).
+   - Larghezza = 24.3vw (rispetta la proporzione del triangolo equilatero:
+     profondità orizzontale = altezza_bandiera * sqrt(3) / 2).
+   - clip-path ritaglia il div rettangolare collegando 3 punti (X Y):
+     1) In alto a sinistra (0vw 0vh)
+     2) Punta verso destra, a metà altezza (24.3vw 25vh)
+     3) In basso a sinistra (0vw 50vh)
+   ========================================================================== */
 .triangolo {
     position: absolute;
     top: 0vh;
@@ -77,10 +83,21 @@ body {
     width: 24.3vw;
     height: 50vh;
     background-color: #cb1515;
-    clip-path: polygon(0vw 0vh, 24.3vw 25vh, 0vw 50vh);
+    clip-path: polygon(
+        0.0vw 0.0vh,   /* Vertice 1: Angolo in alto a sinistra (inizio base) */
+        24.3vw 25.0vh, /* Vertice 2: Punta rivolta a destra (metà altezza: 50vh / 2 = 25vh) */
+        0.0vw 50.0vh   /* Vertice 3: Angolo in basso a sinistra (fine base) */
+    );
 }
 
-/* Stella solitaria bianca a 5 punte (La Estrella Solitaria) posizionata nel baricentro del triangolo */
+/* ==========================================================================
+   STELLA SOLITARIA BIANCA A 5 PUNTE (La Estrella Solitaria)
+   - Dimensioni contenitore: larghezza 9vw, altezza 15.1vh.
+   - Posizione: centrata nel baricentro del triangolo (Xc = 8.1vw, Yc = 25vh).
+   - clip-path unisce 10 punti (5 punte esterne + 5 gole interne),
+     in senso orario partendo dalla punta in alto.
+   - I punti sono perfettamente simmetrici rispetto all'asse centrale X = 4.50vw.
+   ========================================================================== */
 .stella {
     position: absolute;
     top: 16.7vh;
@@ -89,15 +106,15 @@ body {
     height: 15.1vh;
     background-color: #ffffff;
     clip-path: polygon(
-        4.50vw 0.00vh,
-        5.51vw 5.21vh,
-        8.78vw 5.21vh,
-        6.14vw 8.44vh,
-        7.15vw 13.67vh,
-        4.50vw 10.43vh,
-        1.85vw 13.67vh,
-        2.86vw 8.44vh,
-        0.22vw 5.21vh,
-        3.49vw 5.21vh
+        4.50vw 0.00vh,  /* Punto 1:  Punta superiore (centrata su X = 9vw / 2) */
+        5.51vw 5.21vh,  /* Punto 2:  Gola interna superiore-destra */
+        8.78vw 5.21vh,  /* Punto 3:  Punta laterale destra */
+        6.14vw 8.44vh,  /* Punto 4:  Gola interna inferiore-destra */
+        7.15vw 13.67vh, /* Punto 5:  Punta inferiore destra */
+        4.50vw 10.43vh, /* Punto 6:  Gola interna inferiore (sull'asse centrale X) */
+        1.85vw 13.67vh, /* Punto 7:  Punta inferiore sinistra (simmetrica al punto 5) */
+        2.86vw 8.44vh,  /* Punto 8:  Gola interna inferiore-sinistra (simmetrica al punto 4) */
+        0.22vw 5.21vh,  /* Punto 9:  Punta laterale sinistra (simmetrica al punto 3) */
+        3.49vw 5.21vh   /* Punto 10: Gola interna superiore-sinistra (simmetrica al punto 2) */
     );
 }
