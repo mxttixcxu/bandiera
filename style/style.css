@@ -1,0 +1,103 @@
+/* ==========================================================================
+   BANDIERA DI CUBA - TECNOLOGIE WEB
+   Realizzata in CSS puro rispettando i vincoli:
+   - Solo elementi <div> in HTML
+   - Esclusivo utilizzo di position: absolute per il posizionamento
+   - Unità di misura unicamente in viewport units: vh e vw
+   ========================================================================== */
+
+/* Reset di base */
+* {
+    margin: 0vh 0vw;
+    padding: 0vh 0vw;
+    box-sizing: border-box;
+}
+
+/* Sfondo della pagina (centratura della bandiera nel viewport) */
+body {
+    position: absolute;
+    top: 0vh;
+    left: 0vw;
+    width: 100vw;
+    height: 100vh;
+    background-color: #1e1e24; /* Sfondo scuro per far risaltare il bianco della bandiera */
+}
+
+/* Contenitore della bandiera (rapporto d'aspetto ufficiale 1:2) */
+.bandiera {
+    position: absolute;
+    top: 25vh;
+    left: 20vw;
+    width: 60vw;
+    height: 50vh;
+    box-shadow: 0vw 1vh 3vh rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+/* Strisce orizzontali (5 strisce di altezza 10vh ciascuna) */
+.striscia {
+    position: absolute;
+    left: 0vw;
+    width: 60vw;
+    height: 10vh;
+}
+
+/* 3 strisce blu ufficiali Pantone 280 C (#002590) */
+.striscia-1 {
+    top: 0vh;
+    background-color: #002590;
+}
+
+.striscia-3 {
+    top: 20vh;
+    background-color: #002590;
+}
+
+.striscia-5 {
+    top: 40vh;
+    background-color: #002590;
+}
+
+/* 2 strisce bianche (#ffffff) */
+.striscia-2 {
+    top: 10vh;
+    background-color: #ffffff;
+}
+
+.striscia-4 {
+    top: 30vh;
+    background-color: #ffffff;
+}
+
+/* Triangolo rosso equilatero Pantone 186 C (#cb1515) sul lato dell'asta */
+.triangolo {
+    position: absolute;
+    top: 0vh;
+    left: 0vw;
+    width: 24.3vw;
+    height: 50vh;
+    background-color: #cb1515;
+    clip-path: polygon(0vw 0vh, 24.3vw 25vh, 0vw 50vh);
+}
+
+/* Stella solitaria bianca a 5 punte (La Estrella Solitaria) posizionata nel baricentro del triangolo */
+.stella {
+    position: absolute;
+    top: 16.7vh;
+    left: 3.6vw;
+    width: 9vw;
+    height: 15.1vh;
+    background-color: #ffffff;
+    clip-path: polygon(
+        4.50vw 0.00vh,
+        5.51vw 5.21vh,
+        8.78vw 5.21vh,
+        6.14vw 8.44vh,
+        7.15vw 13.67vh,
+        4.50vw 10.43vh,
+        1.85vw 13.67vh,
+        2.86vw 8.44vh,
+        0.22vw 5.21vh,
+        3.49vw 5.21vh
+    );
+}
